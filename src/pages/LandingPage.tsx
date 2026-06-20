@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Activity,
@@ -319,7 +319,7 @@ export default function LandingPage() {
                         }}
                         itemStyle={{ color: current.chartColor }}
                         labelStyle={{ color: "#9ca3af", marginBottom: "4px" }}
-                        formatter={(value: number) => [`${value}ms`, "Ping"]}
+                        formatter={(value: any) => [`${value}ms`, "Ping"]}
                         labelFormatter={(label) => `Time: ${label}`}
                         isAnimationActive={false}
                       />

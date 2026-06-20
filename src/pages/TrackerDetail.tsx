@@ -354,8 +354,7 @@ export default function TrackerDetail() {
                     stroke="#4b5563"
                     tick={{ fill: "#6b7280", fontSize: 10 }}
                     tickFormatter={(val) => `${val}ms`}
-                    width={40}
-                    sm:width={45}
+                    width={45}
                   />
                   <Tooltip
                     contentStyle={{
