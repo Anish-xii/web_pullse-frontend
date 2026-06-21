@@ -20,6 +20,13 @@ PulseCheck is a modern, real-time Single Page Application (SPA) designed to visu
 * **Icons:** Lucide React
 * **Routing & HTTP:** React Router DOM, Axios
 
+<img width="1440" height="900" alt="Screenshot 2026-06-21 at 10 34 01" src="https://github.com/user-attachments/assets/0f539067-99d8-4d99-a48c-326a09177755" />
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4363c7c9-4a36-422c-a87e-12452a0e3e22" width="32%" alt="Screenshot 1" />
+  <img src="https://github.com/user-attachments/assets/3a521160-ce7d-4666-8974-1383d7d7f06d" width="32%" alt="Screenshot 2" />
+  <img src="https://github.com/user-attachments/assets/e15269bd-13b9-46f6-9c04-412ed6834a89" width="32%" alt="Screenshot 3" />
+</p>
 
 ## How to Run Locally
 
