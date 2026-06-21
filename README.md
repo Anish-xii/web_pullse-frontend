@@ -9,6 +9,10 @@ PulseCheck is a modern, real-time Single Page Application (SPA) designed to visu
 * **Secure Authentication:** JWT-based login and registration flow managed through React Context API.
 * **Interactive Scenario Builder:** A built-in landing page demo that simulates server outages and latency spikes without requiring a user account.
 
+## Links
+* **Live Web App:** [Pulse-Chk](https://pulse-chk.vercel.app)
+* **Backend API Repo:** [Pulse_chk-Backend](https://github.com/Anish-xii/backend-fastapi)
+
 ## Tech Stack
 * **Framework:** React 18, TypeScript, [Vite](https://vitejs.dev/)
 * **Styling:** [Tailwind CSS](https://tailwindcss.com/)
@@ -16,9 +20,6 @@ PulseCheck is a modern, real-time Single Page Application (SPA) designed to visu
 * **Icons:** Lucide React
 * **Routing & HTTP:** React Router DOM, Axios
 
-## Links
-* **Live Web App:** `https://pulse-chk.vercel.app`
-* **Backend API Repo:** `https://github.com/yourusername/pulsecheck-backend` *(Add your backend repo link here)*
 
 ## How to Run Locally
 
