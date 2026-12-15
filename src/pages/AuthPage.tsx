@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Activity } from "lucide-react";
+import { Activity, Zap } from "lucide-react";
 import api from "../services/api";
 import { useAuth } from "../contexts/AuthContext";
+
+const DEMO_EMAIL = "demo@pulsecheck.dev";
+const DEMO_PASSWORD = "superNot_strong1221@";
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
@@ -10,9 +13,24 @@ export default function AuthPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isDemoLoading, setIsDemoLoading] = useState(false);
 
   const { login } = useAuth();
   const navigate = useNavigate();
+
+  // Shared OAuth2 login helper used by both normal login and 1-click demo
+  const performLogin = async (loginEmail: string, loginPassword: string) => {
+    const formData = new URLSearchParams();
+    formData.append("username", loginEmail); // OAuth2 strictly expects 'username'
+    formData.append("password", loginPassword);
+
+    const response = await api.post("/auth/login", formData, {
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    });
+
+    await login(response.data.access_token);
+    navigate("/dashboard");
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,28 +39,31 @@ export default function AuthPage() {
 
     try {
       if (!isLogin) {
-        // 1. REGISTER: Send standard JSON
         await api.post("/auth/register", { email, password });
       }
-
-      // 2. LOGIN: FastAPI OAuth2 requires Form Data (URL Encoded)
-      const formData = new URLSearchParams();
-      formData.append("username", email); // OAuth2 strictly looks for 'username'
-      formData.append("password", password);
-
-      const response = await api.post("/auth/login", formData, {
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      });
-
-      // 3. Save token to Context and go to Dashboard
-      await login(response.data.access_token);
-      navigate("/dashboard");
+      await performLogin(email, password);
     } catch (err: any) {
       setError(
-        err.response?.data?.detail || "An error occurred. Please try again.",
+        err.response?.data?.detail || "An error occurred. Please try again."
       );
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setError("");
+    setIsDemoLoading(true);
+
+    try {
+      await performLogin(DEMO_EMAIL, DEMO_PASSWORD);
+    } catch (err: any) {
+      setError(
+        err.response?.data?.detail ||
+          "Demo login failed. The server may still be waking up—please try again."
+      );
+    } finally {
+      setIsDemoLoading(false);
     }
   };
 
@@ -97,12 +118,27 @@ export default function AuthPage() {
 
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={isLoading || isDemoLoading}
             className="w-full bg-emerald-500 hover:bg-emerald-600 text-gray-950 font-semibold rounded-lg px-4 py-2.5 transition-colors disabled:opacity-50"
           >
             {isLoading ? "Authenticating..." : isLogin ? "Log In" : "Register"}
           </button>
         </form>
+
+        {/* 1-Click Recruiter / Visitor Demo Access */}
+        <div className="mt-4 pt-4 border-t border-gray-800">
+          <button
+            type="button"
+            onClick={handleDemoLogin}
+            disabled={isLoading || isDemoLoading}
+            className="w-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-medium rounded-lg px-4 py-2.5 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+          >
+            <Zap className="w-4 h-4" />
+            {isDemoLoading
+              ? "Loading Demo Workspace..."
+              : "1-Click Live Demo (No Sign-Up)"}
+          </button>
+        </div>
 
         <div className="mt-6 text-center">
           <button
